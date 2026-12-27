@@ -1,5 +1,5 @@
 *ephemeral-diff.txt*
-                         For Neovim >= 0.10.2    Last change: 2026 December 13
+                         For Neovim >= 0.10.2    Last change: 2026 December 27
 
 ==============================================================================
 Table of Contents                           *ephemeral-diff-table-of-contents*
