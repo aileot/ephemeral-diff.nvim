@@ -13,9 +13,10 @@ jobs:
     runs-on: ubuntu-22.04
     permissions:
       contents: write
+      pull-requests: write
     steps:
-      # This job pushes the generated vimdoc back to main, so it has to keep
-      # the checkout credentials; no artifacts are uploaded from it.
+      # Main requires changes through a PR, so push generated docs to a bot
+      # branch instead of committing to main; no artifacts are uploaded here.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 # zizmor: ignore[artipacked]
         with:
           persist-credentials: true
@@ -29,9 +30,13 @@ jobs:
           dedupsubheadings: false # Add heading to subheading anchor links to ensure that subheadings are unique
           docmapping: true # Use h4 headers as mapping docs
       - name: PR new vimdoc
-        uses: stefanzweifel/git-auto-commit-action@d0b01107b5db882071f96de5dd4b54961ea93f4c # v7.2.1
+        uses: peter-evans/create-pull-request@197560e40247a4a511e4a792e6dbcfbcabd37b03 # v8.1.4
         with:
-          commit_message: "docs(vimdoc): auto generate"
+          commit-message: "docs(vimdoc): auto generate"
+          title: "docs(vimdoc): auto generate"
+          body: "Auto-generated vimdoc from README.md."
+          branch: ci/vimdoc
+          delete-branch: true
   release-pr:
     needs: vimdoc
     runs-on: ubuntu-22.04
